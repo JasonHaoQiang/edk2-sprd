@@ -105,6 +105,7 @@ typedef enum
   EFICHIPINFO_ID_SP7730G   = 324,   /**< Spreadtrum SP7730G (scx35) */
   EFICHIPINFO_ID_SC9820E   = 325,   /**< Spreadtrum SC9820e */
   EFICHIPINFO_ID_UMS512    = 326,   /**< Unisoc UMS512 */
+  EFICHIPINFO_ID_T618      = 327,   /**< Unisoc T618 (UMS512 family, eMMC) */
 
   EFICHIPINFO_NUM_IDS = 401,
   EFICHIPINFO_ID_32BITS = 0x7FFFFFF
