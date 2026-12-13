@@ -7,6 +7,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Image Build
@@ -35,7 +38,8 @@ jobs:
 
       - name: Build an image for ${{ matrix.device }}
         run: |
-          ./build.sh --device ${{ matrix.device }}
+          set -o pipefail
+          ./build.sh --device ${{ matrix.device }} 2>&1 | tee build-${{ matrix.device }}.log
 
       - name: Upload a Build Artifact
         uses: actions/upload-artifact@v7.0.1
@@ -43,3 +47,16 @@ jobs:
           name: ${{ matrix.device }}
           path: ./workspace/uefi-*-kernel
           archive: false
+
+      - name: Publish build log on failure
+        if: failure()
+        run: |
+          set -x
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p ci-logs
+          cp build-${{ matrix.device }}.log ci-logs/run-${{ github.run_id }}-${{ matrix.device }}.log || true
+          git checkout -B ci-logs
+          git add -f ci-logs
+          git commit -m "ci: build log for run ${{ github.run_id }}" || true
+          git push -f origin ci-logs || true
