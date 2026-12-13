@@ -48,15 +48,23 @@ jobs:
           path: ./workspace/uefi-*-kernel
           archive: false
 
-      - name: Publish build log on failure
-        if: failure()
+      - name: Publish logs and outputs
+        if: always()
         run: |
           set -x
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           mkdir -p ci-logs
-          cp build-${{ matrix.device }}.log ci-logs/run-${{ github.run_id }}-${{ matrix.device }}.log || true
+          cp build-${{ matrix.device }}.log "ci-logs/run-${{ github.run_id }}-${{ matrix.device }}.log" || true
+          if [ -f "workspace/uefi-${{ matrix.device }}-kernel" ]; then
+            cp "workspace/uefi-${{ matrix.device }}-kernel" \
+               "ci-logs/uefi-${{ matrix.device }}-kernel-${{ github.run_id }}"
+          fi
+          if [ -f "workspace/Build/${{ matrix.device }}/RELEASE_CLANG38/FV/T618_UEFI.fd" ]; then
+            cp "workspace/Build/${{ matrix.device }}/RELEASE_CLANG38/FV/T618_UEFI.fd" \
+               "ci-logs/T618_UEFI-${{ github.run_id }}.fd"
+          fi
           git checkout -B ci-logs
           git add -f ci-logs
-          git commit -m "ci: build log for run ${{ github.run_id }}" || true
+          git commit -m "ci: outputs for run ${{ github.run_id }}" || true
           git push -f origin ci-logs || true
