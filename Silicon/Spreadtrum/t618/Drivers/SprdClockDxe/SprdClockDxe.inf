@@ -1,0 +1,25 @@
+[Defines]
+INF_VERSION                    = 0x00010005
+BASE_NAME                      = SprdClockDxe
+FILE_GUID                      = f1f7fd6a-499c-ad5d-a8c4-30ff6a3cc059
+MODULE_TYPE                    = DXE_DRIVER
+VERSION_STRING                 = 1.0
+
+[Sources]
+SprdClockDxe.c
+
+[Packages]
+MdePkg/MdePkg.dec
+Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
+
+[LibraryClasses]
+UefiBootServicesTableLib
+UefiRuntimeServicesTableLib
+BaseLib
+MemoryAllocationLib
+DevicePathLib
+DebugLib
+UefiLib
+
+[Protocol]
+gEfiCpuArchitectureProtocolGuid

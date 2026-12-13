@@ -1,0 +1,25 @@
+[Defines]
+INF_VERSION                    = 0x00010005
+BASE_NAME                      = SprdMusbDxe
+FILE_GUID                      = 6725eb94-8b43-7a8a-e91f-4e89b05104a0
+MODULE_TYPE                    = DXE_DRIVER
+VERSION_STRING                 = 1.0
+
+[Sources]
+SprdMusbDxe.c
+
+[Packages]
+MdePkg/MdePkg.dec
+Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
+
+[LibraryClasses]
+UefiBootServicesTableLib
+UefiRuntimeServicesTableLib
+BaseLib
+MemoryAllocationLib
+DevicePathLib
+DebugLib
+UefiLib
+
+[Protocol]
+gEfiMusbProtocolGuid

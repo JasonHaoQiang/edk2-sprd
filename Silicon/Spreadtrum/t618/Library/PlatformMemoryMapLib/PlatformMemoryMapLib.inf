@@ -1,0 +1,28 @@
+[Defines]
+INF_VERSION                    = 0x00010005
+BASE_NAME                      = T618PlatformMemoryMapLib
+FILE_GUID                      = 5263e78a-7051-3852-6e21-cf04400b9d25
+MODULE_TYPE                    = DXE_DRIVER
+VERSION_STRING                 = 1.0
+
+[Sources]
+PlatformMemoryMapLib.c
+
+[Packages]
+MdePkg/MdePkg.dec
+Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
+
+[LibraryClasses]
+UefiBootServicesTableLib
+UefiRuntimeServicesTableLib
+BaseLib
+MemoryAllocationLib
+DevicePathLib
+DebugLib
+UefiLib
+
+[Pcd]
+gArmTokenSpaceGuid.PcdSystemMemoryBase|0x80000000
+gArmTokenSpaceGuid.PcdSystemMemorySize|0xFDFA0000
+gSprdTokenSpaceGuid.PcdUefiMemPoolBase|0xA0000000
+gSprdTokenSpaceGuid.PcdUefiMemPoolSize|0x2E000000

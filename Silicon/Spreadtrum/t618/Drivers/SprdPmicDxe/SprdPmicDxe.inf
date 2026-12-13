@@ -1,0 +1,25 @@
+[Defines]
+INF_VERSION                    = 0x00010005
+BASE_NAME                      = SprdPmicDxe
+FILE_GUID                      = 965c1f83-b1ba-70bc-4454-41c58d4beacc
+MODULE_TYPE                    = DXE_DRIVER
+VERSION_STRING                 = 1.0
+
+[Sources]
+SprdPmicDxe.c
+
+[Packages]
+MdePkg/MdePkg.dec
+Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
+
+[LibraryClasses]
+UefiBootServicesTableLib
+UefiRuntimeServicesTableLib
+BaseLib
+MemoryAllocationLib
+DevicePathLib
+DebugLib
+UefiLib
+
+[Protocol]
+gEfiPmicProtocolGuid

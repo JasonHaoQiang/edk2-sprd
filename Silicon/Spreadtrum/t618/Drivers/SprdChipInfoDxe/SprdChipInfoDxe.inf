@@ -1,0 +1,22 @@
+[Defines]
+INF_VERSION                    = 0x00010005
+BASE_NAME                      = SprdChipInfoDxe
+FILE_GUID                      = 649af71e-6e10-ab37-580f-72ca86056ade
+MODULE_TYPE                    = DXE_DRIVER
+VERSION_STRING                 = 1.0
+
+[Sources]
+SprdChipInfoDxe.c
+
+[Packages]
+MdePkg/MdePkg.dec
+Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
+
+[LibraryClasses]
+UefiBootServicesTableLib
+UefiRuntimeServicesTableLib
+BaseLib
+MemoryAllocationLib
+DevicePathLib
+DebugLib
+UefiLib

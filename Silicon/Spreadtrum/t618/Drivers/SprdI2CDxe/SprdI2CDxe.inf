@@ -1,0 +1,25 @@
+[Defines]
+INF_VERSION                    = 0x00010005
+BASE_NAME                      = SprdI2CDxe
+FILE_GUID                      = 545ee172-7f7b-9d27-6f74-4130cc3c4521
+MODULE_TYPE                    = DXE_DRIVER
+VERSION_STRING                 = 1.0
+
+[Sources]
+SprdI2CDxe.c
+
+[Packages]
+MdePkg/MdePkg.dec
+Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
+
+[LibraryClasses]
+UefiBootServicesTableLib
+UefiRuntimeServicesTableLib
+BaseLib
+MemoryAllocationLib
+DevicePathLib
+DebugLib
+UefiLib
+
+[Protocol]
+gEfiI2cMasterProtocolGuid
