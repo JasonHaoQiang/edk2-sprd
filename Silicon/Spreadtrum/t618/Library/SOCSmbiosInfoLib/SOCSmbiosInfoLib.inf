@@ -1,7 +1,7 @@
 [Defines]
 INF_VERSION = 0x00010005
 BASE_NAME = SOCSmbiosInfoLib
-FILE_GUID = 9936FEA4-CC51-3A83-AB43-2CEA69AB0221
+FILE_GUID = 11F9F33F-2C69-460B-9613-79B967F8EFA6
 MODULE_TYPE = DXE_DRIVER
 VERSION_STRING = 1.0
 LIBRARY_CLASS = SOCSmbiosInfoLib
@@ -10,9 +10,12 @@ LIBRARY_CLASS = SOCSmbiosInfoLib
 SOCSmbiosInfoLib.c
 
 [Packages]
+ArmPkg/ArmPkg.dec
 MdePkg/MdePkg.dec
 MdeModulePkg/MdeModulePkg.dec
+EmbeddedPkg/EmbeddedPkg.dec
 Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
+Silicon/Spreadtrum/t618/t618.dec
 
 [LibraryClasses]
 BaseLib
@@ -20,4 +23,3 @@ DebugLib
 MemoryAllocationLib
 UefiBootServicesTableLib
 UefiDriverEntryPoint
-SmbiosLib
