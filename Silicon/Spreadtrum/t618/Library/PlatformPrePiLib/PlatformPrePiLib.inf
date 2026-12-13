@@ -1,18 +1,22 @@
 [Defines]
-INF_VERSION                    = 0x00010005
-BASE_NAME                      = T618PlatformPrePiLib
-FILE_GUID                      = 838c55e5-8a53-222b-d2da-76dcc4af8cd
-MODULE_TYPE                    = BASE
-VERSION_STRING                 = 1.0
+INF_VERSION = 0x00010005
+BASE_NAME = PlatformPrePiLib
+FILE_GUID = 838C55E5-8A53-222B-D2DA-76DCC4AF8CD
+MODULE_TYPE = BASE
+VERSION_STRING = 1.0
+LIBRARY_CLASS = PlatformPrePiLib
 
 [Sources]
 PlatformPrePiLib.c
 
 [Packages]
+ArmPkg/ArmPkg.dec
 MdePkg/MdePkg.dec
+MdeModulePkg/MdeModulePkg.dec
+EmbeddedPkg/EmbeddedPkg.dec
 Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
 
 [LibraryClasses]
 BaseLib
-MemoryAllocationLib
 DebugLib
+MemoryAllocationLib

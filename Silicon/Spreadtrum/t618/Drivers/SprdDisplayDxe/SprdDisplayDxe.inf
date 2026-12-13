@@ -1,9 +1,10 @@
 [Defines]
-INF_VERSION                    = 0x00010005
-BASE_NAME                      = SprdDisplayDxe
-FILE_GUID                      = 651eed30-0b99-5b6e-7889-63a57cf38437
-MODULE_TYPE                    = DXE_DRIVER
-VERSION_STRING                 = 1.0
+INF_VERSION = 0x00010005
+BASE_NAME = SprdDisplayDxe
+FILE_GUID = EAF1B8B3-62AE-36EF-F107-36106BC8A6AE
+MODULE_TYPE = DXE_DRIVER
+VERSION_STRING = 1.0
+ENTRY_POINT = SprdDisplayDxeInitialize
 
 [Sources]
 SprdDisplayDxe.c
@@ -13,20 +14,22 @@ MdePkg/MdePkg.dec
 Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
 
 [LibraryClasses]
-UefiBootServicesTableLib
-UefiRuntimeServicesTableLib
 BaseLib
-MemoryAllocationLib
-DevicePathLib
+BaseMemoryLib
+CacheMaintenanceLib
 DebugLib
-UefiLib
-GraphicsLib
+IoLib
+UefiBootServicesTableLib
+UefiDriverEntryPoint
 
 [Pcd]
-gSprdTokenSpaceGuid.PcdMipiFrameBufferAddress|0x9E000000
-gSprdTokenSpaceGuid.PcdMipiFrameBufferPixelBpp|32
-gSprdTokenSpaceGuid.PcdMipiDisplayInitialized|TRUE
+gSprdTokenSpaceGuid.PcdMipiFrameBufferAddress
+gSprdTokenSpaceGuid.PcdMipiFrameBufferWidth
+gSprdTokenSpaceGuid.PcdMipiFrameBufferHeight
+gSprdTokenSpaceGuid.PcdMipiDisplayInitialized
 
-[Protocol]
-gEfiGraphicsOutputProtocolGuid
-gEfiSimplePointerProtocolGuid
+[Guids]
+gSprdDisplayReadyProtocolGuid
+
+[Depex]
+TRUE

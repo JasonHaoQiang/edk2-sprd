@@ -1,25 +1,30 @@
 [Defines]
-INF_VERSION                    = 0x00010005
-BASE_NAME                      = SprdChargerDxe
-FILE_GUID                      = 8dfe848f-29a3-3e2e-08ad-ee389088bee4
-MODULE_TYPE                    = DXE_DRIVER
-VERSION_STRING                 = 1.0
+INF_VERSION = 0x0001001B
+BASE_NAME = SprdChargerDxe
+FILE_GUID = 8D0D848F-29A3-3E2E-08AD-EE389088BEE4
+MODULE_TYPE = DXE_DRIVER
+VERSION_STRING = 1.0
+ENTRY_POINT = SprdChargerDxeEntryPoint
 
 [Sources]
 SprdChargerDxe.c
 
 [Packages]
 MdePkg/MdePkg.dec
+MdeModulePkg/MdeModulePkg.dec
 Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
 
 [LibraryClasses]
-UefiBootServicesTableLib
-UefiRuntimeServicesTableLib
 BaseLib
-MemoryAllocationLib
-DevicePathLib
 DebugLib
-UefiLib
+IoLib
+MemoryAllocationLib
+UefiBootServicesTableLib
+UefiDriverEntryPoint
 
-[Protocol]
-gEfiChargerProtocolGuid
+[Protocols]
+gSprdAonI2cProtocolGuid
+gSprdPmicProtocolGuid
+
+[Depex]
+gSprdAonI2cProtocolGuid

@@ -1,22 +1,22 @@
 [Defines]
-INF_VERSION                    = 0x00010005
-BASE_NAME                      = T618SpdPlatformDevicesLib
-FILE_GUID                      = 8ec627e7-a14c-5b60-847e-13a7631f39b4
-MODULE_TYPE                    = DXE_DRIVER
-VERSION_STRING                 = 1.0
+INF_VERSION = 0x00010005
+BASE_NAME = SpdPlatformDevicesLib
+FILE_GUID = 8EC627E7-A14C-5B60-847E-13A7631F39B4
+MODULE_TYPE = DXE_DRIVER
+VERSION_STRING = 1.0
+LIBRARY_CLASS = SpdPlatformDevicesLib
 
 [Sources]
 SpdPlatformDevicesLib.c
 
 [Packages]
 MdePkg/MdePkg.dec
+MdeModulePkg/MdeModulePkg.dec
 Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
 
 [LibraryClasses]
-UefiBootServicesTableLib
-UefiRuntimeServicesTableLib
 BaseLib
-MemoryAllocationLib
-DevicePathLib
 DebugLib
-UefiLib
+MemoryAllocationLib
+UefiBootServicesTableLib
+UefiDriverEntryPoint

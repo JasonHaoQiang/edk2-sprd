@@ -1,25 +1,40 @@
 [Defines]
-INF_VERSION                    = 0x00010005
-BASE_NAME                      = SprdUsbInitDxe
-FILE_GUID                      = 8496cf5f-c4a4-72d3-f595-8f643b137f9a
-MODULE_TYPE                    = DXE_DRIVER
-VERSION_STRING                 = 1.0
+INF_VERSION = 0x0001001B
+BASE_NAME = SprdUsbInitDxe
+FILE_GUID = 7F951A74-D77F-42A8-B0D4-211B3D98D102
+MODULE_TYPE = DXE_DRIVER
+VERSION_STRING = 1.0
+ENTRY_POINT = SprdUsbInitDxeEntryPoint
 
 [Sources]
 SprdUsbInitDxe.c
 
 [Packages]
 MdePkg/MdePkg.dec
+MdeModulePkg/MdeModulePkg.dec
+Silicon/Spreadtrum/t618/t618.dec
 Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
 
 [LibraryClasses]
-UefiBootServicesTableLib
-UefiRuntimeServicesTableLib
 BaseLib
-MemoryAllocationLib
-DevicePathLib
 DebugLib
-UefiLib
+IoLib
+MemoryAllocationLib
+TimerLib
+PcdLib
+UefiBootServicesTableLib
+UefiDriverEntryPoint
 
-[Protocol]
-gEfiUsbInitProtocolGuid
+[Protocols]
+gSprdAonI2cProtocolGuid
+gSprdUsbInitProtocolGuid
+
+[Guids]
+gEfiEventExitBootServicesGuid
+
+[Pcd]
+gSprdTokenSpaceGuid.PcdSprdUsbOtgEnable
+gSprdTokenSpaceGuid.PcdSprdKdNetDebug
+
+[Depex]
+gSprdAonI2cProtocolGuid

@@ -1,31 +1,36 @@
 [Defines]
-INF_VERSION                    = 0x00010005
-BASE_NAME                      = SprdEmmcDxe
-FILE_GUID                      = 81313deb-03f3-5e3e-b2bf-86edb3321bbf
-MODULE_TYPE                    = DXE_DRIVER
-VERSION_STRING                 = 1.0
+INF_VERSION = 0x00010019
+BASE_NAME = SprdEmmcDxe
+FILE_GUID = 7A2F3E4B-8C1D-4F5E-9A0B-1C2D3E4F5A6B
+MODULE_TYPE = DXE_DRIVER
+VERSION_STRING = 1.0
+ENTRY_POINT = SprdEmmcDxeEntryPoint
 
 [Sources]
+SprdEmmcDxe.h
+SprdSdhci.c
 SprdEmmcDxe.c
 
 [Packages]
 MdePkg/MdePkg.dec
-Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
+MdeModulePkg/MdeModulePkg.dec
 
 [LibraryClasses]
+UefiDriverEntryPoint
 UefiBootServicesTableLib
-UefiRuntimeServicesTableLib
-BaseLib
 MemoryAllocationLib
-DevicePathLib
+BaseMemoryLib
+IoLib
+TimerLib
 DebugLib
-UefiLib
-SprdEmmcLib
+CacheMaintenanceLib
 
-[Pcd]
-gSprdTokenSpaceGuid.PcdEmmcBaseAddr|0x70300000
-gSprdTokenSpaceGuid.PcdEmmcEnable|TRUE
-
-[Protocol]
+[Protocols]
 gEfiBlockIoProtocolGuid
-gEfiDiskIoProtocolGuid
+gEfiDevicePathProtocolGuid
+
+[Guids]
+gEfiEventExitBootServicesGuid
+
+[Depex]
+TRUE

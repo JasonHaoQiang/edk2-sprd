@@ -1,23 +1,23 @@
 [Defines]
-INF_VERSION                    = 0x00010005
-BASE_NAME                      = T618SOCSmbiosInfoLib
-FILE_GUID                      = 9936fea4-cc51-3a83-ab43-2cea69ab0221
-MODULE_TYPE                    = DXE_DRIVER
-VERSION_STRING                 = 1.0
+INF_VERSION = 0x00010005
+BASE_NAME = SOCSmbiosInfoLib
+FILE_GUID = 9936FEA4-CC51-3A83-AB43-2CEA69AB0221
+MODULE_TYPE = DXE_DRIVER
+VERSION_STRING = 1.0
+LIBRARY_CLASS = SOCSmbiosInfoLib
 
 [Sources]
 SOCSmbiosInfoLib.c
 
 [Packages]
 MdePkg/MdePkg.dec
+MdeModulePkg/MdeModulePkg.dec
 Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
 
 [LibraryClasses]
-UefiBootServicesTableLib
-UefiRuntimeServicesTableLib
 BaseLib
-MemoryAllocationLib
-DevicePathLib
 DebugLib
-UefiLib
+MemoryAllocationLib
+UefiBootServicesTableLib
+UefiDriverEntryPoint
 SmbiosLib
