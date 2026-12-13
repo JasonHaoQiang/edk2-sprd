@@ -4,11 +4,10 @@
 #define CONFIGURATION_NAME_MAX_LENGTH 64
 
 typedef struct {
-    CHAR8 Name[CONFIGURATION_NAME_MAX_LENGTH];
-    UINT64 Value;
+  CHAR8                        Name[CONFIGURATION_NAME_MAX_LENGTH];
+  UINT64                       Value;
 } CONFIGURATION_DESCRIPTOR_EX, *PCONFIGURATION_DESCRIPTOR_EX;
 
-/* T618 device configuration - addresses sourced from dtb_t618.dtb */
 static CONFIGURATION_DESCRIPTOR_EX gDeviceConfigurationDescriptorEx[] = {
     {"AbnormalResetOccurredOffset", 0x24},
     {"BootConfigRegAddr", 0x00786070},
@@ -30,6 +29,8 @@ static CONFIGURATION_DESCRIPTOR_EX gDeviceConfigurationDescriptorEx[] = {
     {"EnableSDHCSwitch", 0x1},
     {"EnableSecondaryUFSforHLOS", 0},
     {"EnableShell", 0x1},
+    {"EnableUfsIOC", 1},
+    {"EnableVariablePolicyEngine", 7},
     {"GccCe1ClkCntlReg", 0x00152004},
     {"GccCe1ClkCntlVal", 0x00000038},
     {"MaxCoreCnt", 8},
@@ -53,10 +54,10 @@ static CONFIGURATION_DESCRIPTOR_EX gDeviceConfigurationDescriptorEx[] = {
     {"TzAppsRegnSize", 0x02200000},
     {"TzDiagOffset", 0x720},
     {"TzDiagSize", 0x2000},
+    {"UfsSmmuConfigForOtherBootDev", 1},
     {"UsbFnIoRevNum", 0x00010001},
     {"USBHS1_Config", 0x0},
     /* Terminator */
-    {"Terminator", 0xFFFFFFFF}
-};
+    {"Terminator", 0xFFFFFFFF}};
 
 #endif

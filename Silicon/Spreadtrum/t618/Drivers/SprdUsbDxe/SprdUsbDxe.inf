@@ -1,29 +1,36 @@
+# SprdUsbDxe.inf
+#
+#  Copyright (c) 2026, hxzbaka. All rights reserved.<BR>
+#
+#  SPDX-License-Identifier: GPL-2.0-only
+#
+
 [Defines]
-INF_VERSION = 0x0001001B
-BASE_NAME = SprdUsbDxe
-FILE_GUID = 437625D3-9FCF-4B3B-7C0B-6A5B320F4C8C
-MODULE_TYPE = DXE_DRIVER
-VERSION_STRING = 1.0
-ENTRY_POINT = SprdUsbDxeEntryPoint
+  INF_VERSION                    = 0x0001001B
+  BASE_NAME                      = SprdUsbDxe
+  FILE_GUID                      = C3A2E9E3-E67B-4BA0-B0B6-6529C60B5271
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = SprdUsbDxeEntryPoint
 
 [Sources]
-SprdUsbDxe.c
+  SprdUsbDxe.c
 
 [Packages]
-MdePkg/MdePkg.dec
-MdeModulePkg/MdeModulePkg.dec
-Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
 
 [LibraryClasses]
-BaseLib
-DebugLib
-IoLib
-MemoryAllocationLib
-UefiBootServicesTableLib
-UefiDriverEntryPoint
+  DebugLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
 
 [Protocols]
-gSprdUsbDeviceControllerProtocolGuid
+  gEfiUsb2HcProtocolGuid
+
+[Guids]
+  gEfiEventDxeDispatchGuid
 
 [Depex]
-TRUE
+  gEfiUsb2HcProtocolGuid
