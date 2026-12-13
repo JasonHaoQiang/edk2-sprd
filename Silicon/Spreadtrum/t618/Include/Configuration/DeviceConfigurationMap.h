@@ -8,11 +8,7 @@ typedef struct {
     UINT64 Value;
 } CONFIGURATION_DESCRIPTOR_EX, *PCONFIGURATION_DESCRIPTOR_EX;
 
-// T618 (Unisoc Tiger) device configuration
-// Based on T610/UMS512 with eMMC adaptation
-// T618: 2x Cortex-A75 (2.0GHz) + 6x Cortex-A55 (1.8GHz), Mali-G52 MP2
-// Storage: eMMC (not UFS like T610)
-
+/* T618 device configuration - addresses sourced from dtb_t618.dtb */
 static CONFIGURATION_DESCRIPTOR_EX gDeviceConfigurationDescriptorEx[] = {
     {"AbnormalResetOccurredOffset", 0x24},
     {"BootConfigRegAddr", 0x00786070},

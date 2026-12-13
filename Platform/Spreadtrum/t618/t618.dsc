@@ -1,15 +1,9 @@
-# T618 (Unisoc Tiger) SoC DSC
-# Based on UMS512 (T610) with eMMC adaptation from SC9832E
-# T618: 2x Cortex-A75 (2.0GHz) + 6x Cortex-A55 (1.8GHz), Mali-G52 MP2
-# Storage: eMMC (not UFS)
-
 [Defines]
 SOC_PLATFORM = t618
 USE_PHYSICAL_TIMER = TRUE
 !include Silicon/Spreadtrum/SprdPkg/SprdCommonDsc.inc
 
 [PcdsFixedAtBuild.common]
-# Memory map - T618
 gArmTokenSpaceGuid.PcdSystemMemoryBase|0x80000000
 gArmTokenSpaceGuid.PcdSystemMemorySize|0xFDFA0000
 gArmTokenSpaceGuid.PcdCpuVectorBaseAddress|0x9ff8c000
@@ -27,22 +21,19 @@ gSprdTokenSpaceGuid.PcdUefiMemPoolSize|0x2E000000
 gSprdTokenSpaceGuid.PcdMipiFrameBufferAddress|0x9E000000
 gArmPlatformTokenSpaceGuid.PcdCoreCount|8
 gArmPlatformTokenSpaceGuid.PcdClusterCount|2
-
-# eMMC configuration (T618 uses eMMC, not UFS)
-gSprdTokenSpaceGuid.PcdEmmcEnable|TRUE
-gSprdTokenSpaceGuid.PcdEmmcBaseAddr|0x70300000
-
-# USB Mass Storage
 gSprdTokenSpaceGuid.UsbMassStorage|TRUE
-
-# SimpleInit
 gSimpleInitTokenSpaceGuid.PcdDeviceTreeStore|0x84150000
 gSimpleInitTokenSpaceGuid.PcdLoggerdUseConsole|FALSE
-
-# UART
 gSprdTokenSpaceGuid.PcdDebugUartPortBase|0x70100000
 gSprdTokenSpaceGuid.PcdMipiFrameBufferPixelBpp|32
 gSprdTokenSpaceGuid.PcdSprdUsbOtgEnable|FALSE
+# Display controller base from DTB
+gSprdTokenSpaceGuid.PcdDpuBaseAddress|0x20300000
+gSprdTokenSpaceGuid.PcdDsiBaseAddress|0x20400000
+gSprdTokenSpaceGuid.PcdApAhbBaseAddress|0x20100000
+gSprdTokenSpaceGuid.PcdApClkBaseAddress|0x20200000
+gSprdTokenSpaceGuid.PcdApGpioBaseAddress|0x32070000
+gSprdTokenSpaceGuid.PcdPmuApbBaseAddress|0x327E0000
 
 [LibraryClasses.common]
 AslUpdateLib|Silicon/Spreadtrum/SprdPkg/Library/DxeAslUpdateLib/DxeAslUpdateLib.inf
